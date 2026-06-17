@@ -41,6 +41,26 @@ export default function RootLayout({
     <html lang="es" className={inter.className}>
       <body>
         <SmoothScroll>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                name: "Miami Kicks Co.",
+                image: "https://miamikicks.vercel.app/hero.png",
+                telephone: "+1234567890",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Miami",
+                  addressRegion: "FL",
+                  addressCountry: "US"
+                },
+                openingHours: "Mo-Su 09:00-20:00",
+                priceRange: "$$"
+              })
+            }}
+          />
           <Navbar />
           <CartDrawer />
           <main>{children}</main>

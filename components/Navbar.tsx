@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { ShoppingBag, Menu, X, Search } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 import { categories } from "@/lib/products";
@@ -10,6 +11,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { openCart, totalItems } = useCartStore();
   const count = totalItems();
+  const pathname = usePathname();
 
   // Detect scroll for premium glass effect
   useEffect(() => {
@@ -35,8 +37,18 @@ export default function Navbar() {
           MIAMI <span className="text-[#FF5500]">KICKS</span> CO.
         </Link>
 
-        {/* Center: Empty Space for ultimate minimalism */}
-        <div className="flex-1"></div>
+        {/* Center: Desktop Links */}
+        <div className="hidden lg:flex items-center gap-8">
+          <Link href="/catalogo" className={`text-xs font-black uppercase tracking-widest transition-colors ${pathname === '/catalogo' ? 'text-[#FF5500]' : 'text-[#0A0A0A] hover:text-[#FF5500]'}`}>
+            Catalogo
+          </Link>
+          {categories.slice(0, 3).map((c) => (
+            <Link key={c.slug} href={`/categoria/${c.slug}`} className={`text-xs font-black uppercase tracking-widest transition-colors ${pathname === `/categoria/${c.slug}` ? 'text-[#FF5500]' : 'text-gray-500 hover:text-[#0A0A0A]'}`}>
+              {c.name}
+            </Link>
+          ))}
+        </div>
+        <div className="flex-1 lg:hidden"></div>
 
         {/* Right Side: Icons */}
         <div className="flex items-center gap-4 flex-shrink-0 justify-end">
@@ -75,7 +87,7 @@ export default function Navbar() {
         style={{ top: '60px' }} // Approx height of mobile header
       >
         <nav className="h-full overflow-y-auto px-6 py-8 flex flex-col gap-6">
-          <Link href="/catalogo" onClick={() => setOpen(false)} className="text-2xl font-black uppercase tracking-tighter border-b border-gray-100 pb-4 text-[#0A0A0A]">
+          <Link href="/catalogo" onClick={() => setOpen(false)} className={`text-2xl font-black uppercase tracking-tighter border-b border-gray-100 pb-4 transition-colors ${pathname === '/catalogo' ? 'text-[#FF5500]' : 'text-[#0A0A0A]'}`}>
             Todo el Catalogo
           </Link>
           {categories.map((c) => (
@@ -83,7 +95,7 @@ export default function Navbar() {
               key={c.slug}
               href={`/categoria/${c.slug}`}
               onClick={() => setOpen(false)}
-              className="text-2xl font-black uppercase tracking-tighter border-b border-gray-100 pb-4 text-gray-500 hover:text-[#FF5500] transition-colors"
+              className={`text-2xl font-black uppercase tracking-tighter border-b border-gray-100 pb-4 transition-colors ${pathname === `/categoria/${c.slug}` ? 'text-[#FF5500]' : 'text-gray-500 hover:text-[#0A0A0A]'}`}
             >
               {c.name}
             </Link>
